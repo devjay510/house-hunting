@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — Easy House Hunting</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Small admin-specific tweaks */
+    .admin-container { max-width: 1100px; margin: 36px auto; padding: 20px; }
+    .admin-controls { display:flex; gap:12px; align-items:center; margin-bottom:18px; }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .admin-table th, .admin-table td { border: 1px solid #e6f2f2; padding: 10px; text-align: left; }
+    .admin-table th { background:#f6fbfc; color:#0b7285; }
+    .small { font-size:0.9rem; color:#666 }
+    .hidden { display:none; }
+    .admin-login { max-width:420px; margin: 40px auto; padding: 20px; border-radius: 10px; background:#fff; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .form-inline { display:flex; gap:8px; align-items:center; }
+    .form-inline input[type="password"] { flex:1; }
+    .action-btns { display:flex; gap:8px; }
+    .muted-note { font-size:.95rem; color:#555; margin-top:8px }
+  </style>
+</head>
+<body>
+  <header class="hero" style="min-height:120px;">
+    <div class="hero-text" style="position:static; transform:none; padding:18px 22px; max-width:1200px;">
+      <h1 style="font-size:1.6rem;">Admin Dashboard</h1>
+      <p class="muted small">Manage JavaScript-generated listings (stored locally in your browser).</p>
+    </div>
+  </header>
+
+  <main class="admin-container">
+
+    <!-- Login form (shown until admin authenticates) -->
+    <section id="loginSection" class="admin-login">
+      <h2>Sign in</h2>
+      <p class="small">Enter the admin password to manage listings. This is client-side only for local use.</p>
+      <div style="margin-top:12px;">
+        <form id="loginForm">
+          <div class="form-inline">
+            <input id="adminPassword" type="password" placeholder="Admin password" required>
+            <button class="btn" type="submit">Unlock</button>
+          </div>
+        </form>
+        <p class="muted-note">Note: This dashboard edits listings stored under <code>hh_listings_v1</code> in localStorage.</p>
+      </div>
+    </section>
+
+    <!-- Dashboard (hidden until unlocked) -->
+    <section id="dashboard" class="hidden">
+      <div class="admin-controls">
+        <button id="btnAdd" class="btn">Add listing</button>
+        <button id="btnClear" class="btn" style="background:#fff;color:#c0392b;border:1px solid rgba(192,57,43,0.08);">Clear all JS listings</button>
+        <button id="btnExport" class="btn" style="background:#fff;color:#0b7285;border:1px solid rgba(11,114,133,0.08);">Export JSON</button>
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+          <button id="btnLogout" class="btn admin-lock">Logout</button>
+        </div>
+      </div>
+
+      <table class="admin-table" id="listingsTable">
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Type</th><th>Price</th><th>Location</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="listingsBody">
+          <!-- populated by admin.js -->
+        </tbody>
+      </table>
+
+      <!-- Add/Edit form modal (simple inline form that appears at top) -->
+      <div id="editor" class="hidden" style="margin-top:18px; padding:12px; border:1px solid #e6f2f2; border-radius:8px; background:#fff;">
+        <h3 id="editorTitle">Add listing</h3>
+        <form id="editorForm">
+          <div class="form-row">
+            <input id="eTitle" placeholder="Title" required>
+            <select id="eType" required>
+              <option value="bedsitter">Bedsitter</option>
+              <option value="single">Single room</option>
+              <option value="one">1 bedroom</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input id="ePrice" type="number" placeholder="Price (KES)">
+            <input id="eLocation" placeholder="Location">
+          </div>
+          <div class="form-row" style="margin-top:8px;">
+            <input id="eMedia" placeholder="Image/Video URLs (comma-separated)">
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button class="btn" type="submit">Save</button>
+            <button id="editorCancel" class="btn" type="button" style="background:#fff;color:#666;border:1px solid #e6f2f2;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

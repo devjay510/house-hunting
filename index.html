@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Easy House Hunting - Find Your Perfect Room</title>
+</head>
+
+<body>
+    <header class="hero">
+        <section class="hero-section hero-left">
+            <div class="hero-text">
+                <h1>EASY HOUSE HUNTING</h1>
+                <p class="tagline">House hunting made easy!</p>
+                <a href="rooms.html" class="btn">Start Exploring</a>
+            </div>
+        </section>
+        <section class="hero-section hero-right">
+            <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Beautiful house exterior">
+        </section>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="rooms.html">Available Rooms</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="rooms.html#listings">Featured Listings</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="intro">
+            <h2>Welcome to Easy House Hunting</h2>
+            <p>Your one-stop solution for finding your dream room effortlessly. Explore our extensive listings and connect with trusted property owners today. With our comprehensive database of available rooms across the city, finding your next home has never been easier.</p>
+        </section>
+
+        <!-- Featured Listings Section (static grid) -->
+        <section class="featured">
+            <h2 id="listings-title">Featured Listings</h2>
+            <div class="listings-container grid-view" id="listings">
+                <!-- Static featured cards (edit manually in this file). Use data-id 1-4 to match modal details in script.js -->
+                <article class="listing-card" data-id="1" data-type="bedsitter">
+                    <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Cozy bedsitter near Mtwapa" class="listing-thumb" data-id="1">
+                    <div class="card-content">
+                        <h3>Cozy bedsitter near Mtwapa</h3>
+                        <p class="muted">Bedsitter</p>
+                        <p class="price"><strong>KES 8,000</strong></p>
+                        <p class="location">📍 Mtwapa</p>
+                        <div class="card-meta"><button class="btn-view-details" data-id="1">View Details</button></div>
+                    </div>
+                </article>
+
+                <article class="listing-card" data-id="2" data-type="single">
+                    <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Spacious single room" class="listing-thumb" data-id="2">
+                    <div class="card-content">
+                        <h3>Spacious single room</h3>
+                        <p class="muted">Single room</p>
+                        <p class="price"><strong>KES 12,000</strong></p>
+                        <p class="location">📍 Westlands, Nairobi</p>
+                        <div class="card-meta"><button class="btn-view-details" data-id="2">View Details</button></div>
+                    </div>
+                </article>
+                
+                <article class="listing-card" data-id="3" data-type="one">
+                    <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Modern 1 bedroom flat" class="listing-thumb" data-id="3">
+                    <div class="card-content">
+                        <h3>Modern 1 bedroom flat</h3>
+                        <p class="muted">1 bedroom</p>
+                        <p class="price"><strong>KES 25,000</strong></p>
+                        <p class="location">📍 Maweni, Mtwapa</p>
+                        <div class="card-meta"><button class="btn-view-details" data-id="3">View Details</button></div>
+                    </div>
+                </article>
+
+                <article class="listing-card" data-id="4" data-type="bedsitter">
+                    <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Cozy bedsitter near CBD" class="listing-thumb" data-id="4">
+                    <div class="card-content">
+                        <h3>Cozy bedsitter near CBD</h3>
+                        <p class="muted">Bedsitter</p>
+                        <p class="price"><strong>KES 8,000</strong></p>
+                        <p class="location">📍 Mtwapa CBD</p>
+                        <div class="card-meta"><button class="btn-view-details" data-id="4">View Details</button></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Modal for Listing Details (copied from rooms.html) -->
+        <div id="detailsModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="modal-body">
+                    <div class="details-left">
+                        <div id="modalMedia"></div>
+                        <div id="modalGallery" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+                    </div>
+                    <div class="details-right">
+                        <h2 id="modalTitle">Listing Title</h2>
+                        <p class="modal-type" id="modalType">Type</p>
+                        <p class="modal-price" id="modalPrice"><strong>KES 0</strong></p>
+                        <p class="modal-location" id="modalLocation">📍 Location</p>
+                        <hr>
+                        <h3>Description</h3>
+                        <p id="modalDescription">No description available</p>
+                        <hr>
+                        <h3>Location on Map</h3>
+                        <div id="mapContainer" class="map-container">
+                            <div id="map" style="width:100%;height:100%;"></div>
+                            <div style="margin-top:8px;"><button id="locateBtn" class="btn" style="width:100%;">Show my location</button></div>
+                        </div>
+                        <hr>
+                        <button id="contactBtn" class="btn" style="width: 100%; margin-top: 20px;">Contact Landlord</button>
+                        <div id="contactActions" style="display:none; margin-top:12px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox for fullscreen media -->
+        <div id="lightbox" class="lightbox" aria-hidden="true">
+            <div class="lightbox-overlay"></div>
+            <div class="lightbox-content" role="dialog" aria-modal="true">
+                <button class="lightbox-close" aria-label="Close">✕</button>
+                <div class="lightbox-media"></div>
+                <div class="lightbox-nav">
+                    <button class="lightbox-prev" aria-label="Previous">‹</button>
+                    <button class="lightbox-next" aria-label="Next">›</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Easy House Hunting</h3>
+                <p>Your trusted partner in finding the perfect home.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="rooms.html">Browse Listings</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@easyhunting.com</p>
+                <p>Phone: 0769127791</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Easy House Hunting. All rights reserved.</p>
+            <!-- Admin shortcut (hidden by default). Reveal with Ctrl+Shift+A to show the link to admin.html -->
+            <a id="adminShortcut" href="admin.html" class="admin-link hidden" aria-hidden="true" title="Admin Dashboard">🔒 Admin</a>
+        </div> 
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

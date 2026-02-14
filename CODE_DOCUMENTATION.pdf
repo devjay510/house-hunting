@@ -1,0 +1,880 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2510 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(# Easy House Hunting - Code Documentation) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 1. Project Overview) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Easy House Hunting is a static front-end web app for listing rental rooms. It includes:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- A public landing page \(`index.html`\)) Tj
+0 -14 Td
+(- A listings page with filtering, posting, detail modal, map, media gallery, and lightbox ) Tj
+0 -14 Td
+(\(`rooms.html` + `script.js`\)) Tj
+0 -14 Td
+(- A local admin dashboard for managing JavaScript-created listings \(`admin.html` + `admin.js`\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The app runs entirely in the browser. There is no backend API or database. Data persistence is ) Tj
+0 -14 Td
+(handled with `localStorage` and temporary admin login state with `sessionStorage`.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 2. Tech Stack) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- HTML5 for structure) Tj
+0 -14 Td
+(- CSS3 for layout, responsive UI, and effects) Tj
+0 -14 Td
+(- Vanilla JavaScript \(ES6 class + functions\)) Tj
+0 -14 Td
+(- Browser Web APIs:) Tj
+0 -14 Td
+(  - `localStorage`, `sessionStorage`) Tj
+0 -14 Td
+(  - Geolocation API) Tj
+0 -14 Td
+(  - Fetch API) Tj
+0 -14 Td
+(- Third-party libraries/services:) Tj
+0 -14 Td
+(  - Leaflet \(map rendering\)) Tj
+0 -14 Td
+(  - OpenStreetMap tile layer) Tj
+0 -14 Td
+(  - Nominatim geocoding endpoint) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 3. File Structure and Responsibilities) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `index.html`) Tj
+0 -14 Td
+(  - Public landing page) Tj
+0 -14 Td
+(  - Shows static featured cards and shared detail modal markup) Tj
+0 -14 Td
+(  - Includes footer admin shortcut link \(hidden by default\)) Tj
+0 -14 Td
+(  - Loads `script.js`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `rooms.html`) Tj
+0 -14 Td
+(  - Main listings experience) Tj
+0 -14 Td
+(  - Filter control, listing post form, static listing cards, and JS listings container) Tj
+0 -14 Td
+(  - Includes detail modal and lightbox markup) Tj
+0 -14 Td
+(  - Loads Leaflet CSS/JS and `script.js`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `script.js`) Tj
+0 -14 Td
+(  - Main client logic via `ListingManager` class) Tj
+0 -14 Td
+(  - Handles listing persistence, rendering, filtering, post form, modal details, media gallery,) Tj
+0 -14 Td
+( lightbox, map, contact actions, and admin shortcut hotkey) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `admin.html`) Tj
+0 -14 Td
+(  - Admin page UI) Tj
+0 -14 Td
+(  - Client-side login form) Tj
+0 -14 Td
+(  - Listings management table) Tj
+0 -14 Td
+(  - Add/Edit inline form) Tj
+0 -14 Td
+(  - Loads `admin.js`) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1973 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+() Tj
+0 -14 Td
+(- `admin.js`) Tj
+0 -14 Td
+(  - Admin logic for CRUD operations on JS listings) Tj
+0 -14 Td
+(  - Handles unlock/logout, render table, add/edit/delete, clear all, and JSON export) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `style.css`) Tj
+0 -14 Td
+(  - Shared styles for all pages) Tj
+0 -14 Td
+(  - Hero section, cards, forms, modal, lightbox, footer, responsive behavior) Tj
+0 -14 Td
+(  - Includes admin link hidden/visible states) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `images/dillon-kydd-2keCPb73aQY-unsplash.jpg`) Tj
+0 -14 Td
+(  - Primary image used across hero sections and fallback listing media) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 4. Core Data Model) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Listings are stored as JSON objects in `localStorage` \(`hh_listings_v1`\).) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Typical listing shape:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(```json) Tj
+0 -14 Td
+({) Tj
+0 -14 Td
+(  "id": "js-1",) Tj
+0 -14 Td
+(  "title": "Cozy bedsitter near Mtwapa",) Tj
+0 -14 Td
+(  "type": "bedsitter",) Tj
+0 -14 Td
+(  "price": 8000,) Tj
+0 -14 Td
+(  "description": "Compact, secure compound",) Tj
+0 -14 Td
+(  "location": "Mtwapa",) Tj
+0 -14 Td
+(  "lat": 3.9965,) Tj
+0 -14 Td
+(  "lng": 39.718,) Tj
+0 -14 Td
+(  "phone": "0769127791",) Tj
+0 -14 Td
+(  "media": [) Tj
+0 -14 Td
+(    { "type": "image", "src": "images/dillon-kydd-2keCPb73aQY-unsplash.jpg" },) Tj
+0 -14 Td
+(    { "type": "video", "src": "https://.../video.mp4" }) Tj
+0 -14 Td
+(  ]) Tj
+0 -14 Td
+(}) Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Required by UI logic:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `id`, `title`, `type`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Optional but supported:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `price`, `description`, `location`, `lat`, `lng`, `phone`, `media`, `image` \(legacy fallback\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(`type` supports:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `bedsitter`) Tj
+0 -14 Td
+(- `single`) Tj
+0 -14 Td
+(- `one`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 5. Storage and Session Keys) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2328 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(### `localStorage`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `hh_listings_v1`) Tj
+0 -14 Td
+(  - Stores JS-managed listings array used by `rooms.html` and `admin.html`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### `sessionStorage`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `hh_admin_unlocked`) Tj
+0 -14 Td
+(  - Admin dashboard session unlock flag) Tj
+0 -14 Td
+(- `hh_admin_link_visible`) Tj
+0 -14 Td
+(  - Controls visibility of footer admin shortcut link during current browser session) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 6. Frontend Flow by Page) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### 6.1 `index.html`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Renders a marketing-style hero and static featured cards) Tj
+0 -14 Td
+(- Cards include `data-id` and `data-type` used by modal handlers in `script.js`) Tj
+0 -14 Td
+(- Detail modal and lightbox structures are included directly in page HTML) Tj
+0 -14 Td
+(- Footer contains hidden admin link \(`#adminShortcut`\) toggled via keyboard shortcut) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### 6.2 `rooms.html`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Main functional page with 3 key blocks:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Filter controls \(`#filter`\)) Tj
+0 -14 Td
+(2. Post form \(`#addListing`\) for creating JS listings) Tj
+0 -14 Td
+(3. Listings area \(`#listings`\) with:) Tj
+0 -14 Td
+(   - Static cards) Tj
+0 -14 Td
+(   - Dynamic JS card container \(`#js-listings`\)) Tj
+0 -14 Td
+(   - Card template \(`#listing-template`\) present but not currently used by script rendering) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Also includes detail modal \(`#detailsModal`\) and map container \(`#map`\).) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### 6.3 `admin.html`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Starts at login section \(`#loginSection`\)) Tj
+0 -14 Td
+(- On successful password check, reveals dashboard \(`#dashboard`\)) Tj
+0 -14 Td
+(- Dashboard tools:) Tj
+0 -14 Td
+(  - Add listing) Tj
+0 -14 Td
+(  - Clear all JS listings) Tj
+0 -14 Td
+(  - Export JSON) Tj
+0 -14 Td
+(  - Logout) Tj
+0 -14 Td
+(- Table rows are rendered dynamically from `hh_listings_v1`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 7. `script.js` Deep Dive) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 7.1 Global Toggle) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `ENABLE_JS_LISTINGS`) Tj
+0 -14 Td
+(  - `true`: dynamic listings system active) Tj
+0 -14 Td
+(  - `false`: clears JS listings, disables filter, preserves static cards) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2248 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(## 7.2 Class: `ListingManager`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Constructor responsibilities) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Sets key elements and defaults) Tj
+0 -14 Td
+(- Handles JS listing disable mode) Tj
+0 -14 Td
+(- Runs migration for old location values) Tj
+0 -14 Td
+(- Seeds sample data \(if no storage exists\)) Tj
+0 -14 Td
+(- Binds listeners and renders listings) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Key methods) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `migrateStoredListings\(\)`) Tj
+0 -14 Td
+(  - Migrates legacy entries matching Nairobi to Mtwapa and normalizes media array) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `initializeSampleData\(\)`) Tj
+0 -14 Td
+(  - Adds starter JS listings on first run only) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `getListings\(\)` / `saveListings\(listings\)`) Tj
+0 -14 Td
+(  - JSON persistence wrapper) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `createListingCard\(listing\)`) Tj
+0 -14 Td
+(  - Builds card HTML string from listing object) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `render\(filterType = 'all'\)`) Tj
+0 -14 Td
+(  - Filters static cards in-place) Tj
+0 -14 Td
+(  - Rebuilds JS cards in `#js-listings`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `addListing\(event\)`) Tj
+0 -14 Td
+(  - Reads form values, parses media URLs, inserts new listing to storage, rerenders) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `deleteListing\(id\)`) Tj
+0 -14 Td
+(  - Removes only JS-managed listing by id) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `setupModalListeners\(\)`) Tj
+0 -14 Td
+(  - Delegated click handling for both static and JS cards) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `findStaticListing\(id\)`) Tj
+0 -14 Td
+(  - Hardcoded data source for static card modal details) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `openModal\(listing\)`) Tj
+0 -14 Td
+(  - Populates modal text/media/map and shows contact actions) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `renderMediaArea\(listing, index\)` / `renderGallery\(listing\)`) Tj
+0 -14 Td
+(  - Manages modal main media and thumbnails) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `showContactOptions\(listing\)`) Tj
+0 -14 Td
+(  - Builds `Call` and `WhatsApp` action buttons) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `showMapForListing\(listing\)`) Tj
+0 -14 Td
+(  - Loads map, geocodes if needed, places marker and popup) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `geocodeLocation\(location\)`) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2054 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(  - Calls Nominatim search endpoint) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Lightbox methods:) Tj
+0 -14 Td
+(  - `openLightbox`, `renderLightbox`, `closeLightbox`, `nextLightbox`, `prevLightbox`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `locateUserOnMap\(\)`) Tj
+0 -14 Td
+(  - Uses browser geolocation and marks user position) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 7.3 Admin Shortcut on Public Pages) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(IIFE at end of file listens for `Ctrl + Shift + A`.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Behavior:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Toggles footer admin link visibility \(`#adminShortcut`\)) Tj
+0 -14 Td
+(- Persists visibility for session using `hh_admin_link_visible`) Tj
+0 -14 Td
+(- Shows browser alert feedback) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 8. `admin.js` Deep Dive) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 8.1 Security Model \(Current\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Uses client-side constant:) Tj
+0 -14 Td
+(  - `const ADMIN_PASSWORD = 'change-this-password';`) Tj
+0 -14 Td
+(- This is not secure for production because password is visible in source code.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 8.2 Major Functions) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `getListings\(\)` / `saveListings\(\)`) Tj
+0 -14 Td
+(  - Read/write `hh_listings_v1`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `renderTable\(\)`) Tj
+0 -14 Td
+(  - Renders all listings into `#listingsBody`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `showEditor\(mode, id\)` / `hideEditor\(\)`) Tj
+0 -14 Td
+(  - Controls add/edit form state) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `deleteListing\(id\)`) Tj
+0 -14 Td
+(  - Confirmation + removal) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `clearAll\(\)`) Tj
+0 -14 Td
+(  - Deletes all JS listings from storage) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `exportJSON\(\)`) Tj
+0 -14 Td
+(  - Generates `listings-export.json` download via Blob URL) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Auth helpers:) Tj
+0 -14 Td
+(  - `unlockAdmin\(password\)`) Tj
+0 -14 Td
+(  - `isAdmin\(\)`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- DOMContentLoaded init block) Tj
+0 -14 Td
+(  - Wires all button handlers) Tj
+0 -14 Td
+(  - Handles login and logout) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2536 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(  - Delegates edit/delete table actions) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 9. Styling Architecture \(`style.css`\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Primary style domains:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Hero layout and glassmorphism visual treatment) Tj
+0 -14 Td
+(- Shared button system \(`.btn`, `.btn-view-details`\)) Tj
+0 -14 Td
+(- Form styling \(`.form-row`, controls\)) Tj
+0 -14 Td
+(- Responsive listing cards \(`.listing-card`\)) Tj
+0 -14 Td
+(- Modal and detail sections) Tj
+0 -14 Td
+(- Lightbox overlays and navigation) Tj
+0 -14 Td
+(- Footer and hidden admin link states) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Important responsive breakpoints:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `900px`: hero/card adjustments) Tj
+0 -14 Td
+(- `768px`: modal stacks to single column) Tj
+0 -14 Td
+(- `700px`: listing cards switch to single-column mobile layout) Tj
+0 -14 Td
+(- `600px`: smaller modal thumbs and lightbox scaling) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 10. Rendering and Interaction Lifecycle) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Page loads and `DOMContentLoaded` runs `new ListingManager\(\)`.) Tj
+0 -14 Td
+(2. Listings are loaded from storage or seeded.) Tj
+0 -14 Td
+(3. Static cards remain in DOM; JS cards render into `#js-listings`.) Tj
+0 -14 Td
+(4. Filter changes call `render\(filterType\)`.) Tj
+0 -14 Td
+(5. Clicking card image/button opens modal with details.) Tj
+0 -14 Td
+(6. Modal may show media gallery, map marker, contact actions.) Tj
+0 -14 Td
+(7. User can post listing via form; new listing saves to storage and appears instantly.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 11. Known Constraints and Risks) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- No backend; all data is browser-local and device-specific.) Tj
+0 -14 Td
+(- Admin password is client-side and easily inspectable.) Tj
+0 -14 Td
+(- Data can be lost when browser storage is cleared.) Tj
+0 -14 Td
+(- Geocoding depends on external service availability.) Tj
+0 -14 Td
+(- Some text/icons appear encoding-garbled in source \(`?` style characters\), likely due to file ) Tj
+0 -14 Td
+(encoding mismatch.) Tj
+0 -14 Td
+(- `#listing-template` exists but is currently unused.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 12. Local Run Instructions) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Open `index.html` directly in browser, or) Tj
+0 -14 Td
+(2. Serve folder with a static server for cleaner local behavior:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(```powershell) Tj
+0 -14 Td
+(# Example \(if Python is installed\)) Tj
+0 -14 Td
+(python -m http.server 8000) Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Then visit:) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2308 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(- `http://localhost:8000/index.html`) Tj
+0 -14 Td
+(- `http://localhost:8000/rooms.html`) Tj
+0 -14 Td
+(- `http://localhost:8000/admin.html`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 13. Common Customizations) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Change admin password) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Edit `ADMIN_PASSWORD` in `admin.js`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Disable dynamic JS listings) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Set `ENABLE_JS_LISTINGS = false` in `script.js`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Change default contact number) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Update `this.defaultPhone` in `ListingManager` constructor \(`script.js`\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Adjust room types) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Update type options in:) Tj
+0 -14 Td
+(  - `rooms.html` filter/form selects) Tj
+0 -14 Td
+(  - `script.js` `getTypeLabel\(\)`) Tj
+0 -14 Td
+(  - `admin.html` editor select) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(### Replace hero/listing image) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Add new file under `images/`) Tj
+0 -14 Td
+(- Update `src` references in HTML and `defaultImage` in `script.js`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 14. Recommended Next Improvements) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Add real backend \(auth + persistent DB\) and remove client-side admin password.) Tj
+0 -14 Td
+(2. Replace alert-based UX with in-page toasts/messages.) Tj
+0 -14 Td
+(3. Normalize file encoding to UTF-8 to fix garbled icon text.) Tj
+0 -14 Td
+(4. Add form validation for URL formats and phone numbers.) Tj
+0 -14 Td
+(5. Add automated tests for listing CRUD and render logic.) Tj
+0 -14 Td
+(6. Refactor static listing details to load from unified data source instead of hardcoded map in) Tj
+0 -14 Td
+( `findStaticListing\(\)`.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## 15. Quick Troubleshooting) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Listings not appearing:) Tj
+0 -14 Td
+(  - Check if `ENABLE_JS_LISTINGS` is `false`) Tj
+0 -14 Td
+(  - Verify `hh_listings_v1` exists and JSON is valid) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Admin dashboard empty:) Tj
+0 -14 Td
+(  - Confirm listings were created on same browser profile/device) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- Map not rendering:) Tj
+0 -14 Td
+(  - Ensure Leaflet script loaded and internet available for tile/geocode requests) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- WhatsApp button not working:) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 241 >>
+stream
+BT
+/F1 11 Tf
+50 792 Td
+(  - Check phone format and popup blocking behavior) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(---) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Documentation generated for project in `c:\\Users\\ADMIN\\Desktop\\house-hunting`.) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000168 00000 n 
+0000000238 00000 n 
+0000000364 00000 n 
+0000002926 00000 n 
+0000003052 00000 n 
+0000005077 00000 n 
+0000005203 00000 n 
+0000007583 00000 n 
+0000007711 00000 n 
+0000010012 00000 n 
+0000010140 00000 n 
+0000012247 00000 n 
+0000012375 00000 n 
+0000014964 00000 n 
+0000015092 00000 n 
+0000017453 00000 n 
+0000017581 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+17874
+%%EOF

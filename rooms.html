@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Available rooms</title>
+   <link rel="stylesheet" href="style.css">
+   <!-- Leaflet CSS for interactive maps -->
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+   <header class="hero">
+      <section class="hero-section hero-left">
+         <div class="hero-text">
+            <h1>Easy House Hunting</h1>
+            <p class="tagline">Find or post available rooms quickly.</p>
+            <a class="btn" href="#post-form">Post a room</a>
+         </div>
+      </section>
+      <section class="hero-section hero-right">
+         <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="rooms">
+      </section>
+   </header>
+
+   <nav>
+      <ul>
+         <li><a href="index.html">Home page</a></li>
+         <li><a href="">Contact us</a></li>
+         <li><a href="">Available rooms</a></li>
+      </ul>
+   </nav>
+
+   <main>
+      <!-- Controls Section -->
+      <section class="controls" aria-label="filter controls">
+         <div class="filter-row">
+            <label for="filter">Filter by type:</label>
+            <select id="filter">
+               <option value="all">All</option>
+               <option value="bedsitter">Bedsitter</option>
+               <option value="single">Single room</option>
+               <option value="one">1 bedroom</option>
+            </select>
+         </div>
+      </section>
+
+      <!-- Post Listing Section -->
+      <section id="post-form" class="post-section">
+         <h2>Post an available room</h2>
+         <form id="addListing">
+            <div class="form-row">
+               <input type="text" id="title" placeholder="Listing title" required>
+               <select id="type" required>
+                  <option value="">Select room type</option>
+                  <option value="bedsitter">Bedsitter</option>
+                  <option value="single">Single room</option>
+                  <option value="one">1 bedroom</option>
+               </select>
+            </div>
+            <div class="form-row">
+               <input type="number" id="price" placeholder="Monthly price (KES)" required>
+               <input type="text" id="image" placeholder="Images/videos URLs (comma-separated, e.g. img.jpg,video.mp4)">
+               <input type="text" id="location" placeholder="Location or address (optional)">
+            </div>
+            <div class="form-row">
+               <textarea id="description" placeholder="Short description"></textarea>
+            </div>
+            <div class="form-row">
+               <button class="btn" type="submit">Post listing</button>
+            </div>
+         </form>
+      </section>
+
+      <!-- Listings Display Section -->
+      <section class="featured">
+         <h2 id="listings-title">Available rooms</h2>
+         <div class="listings-container grid-view" id="listings">
+            <!--
+               STATIC LISTINGS (manual):
+               - To add a static listing, edit this file (rooms.html) and insert an
+                 <article class="listing-card" data-id="<unique-id>" data-type="bedsitter|single|one"> ... </article>
+               - Use data-type so the filter dropdown works without JS.
+               - To remove a static listing, delete its <article> block from this file.
+
+               JS LISTINGS (dynamic):
+               - JavaScript-generated listings are stored in localStorage under the key
+                 'hh_listings_v1' and are rendered after static listings.
+               - Deletion of JS listings is admin-only. Use the separate `admin.html` dashboard to delete or edit listings.
+               - To fully clear JS listings manually: open DevTools → Application → Local Storage
+                 and remove the 'hh_listings_v1' key.
+            -->
+            <article class="listing-card" data-id="1" data-type="bedsitter">
+               <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Cozy bedsitter near Mtwapa" class="listing-thumb" data-id="1">
+               <div class="card-content">
+                  <h3>Cozy bedsitter near Mtwapa</h3>
+                  <p class="muted">Bedsitter</p>
+                  <p class="price"><strong>KES 8,000</strong></p>
+                  <p class="location">📍 Mtwapa</p>
+                  <div class="card-meta"><button class="btn-view-details" data-id="1">View Details</button></div>
+               </div>
+            </article>
+            <article class="listing-card" data-id="2" data-type="single">
+               <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Spacious single room" class="listing-thumb" data-id="2">
+               <div class="card-content">
+                  <h3>Spacious single room</h3>
+                  <p class="muted">Single room</p>
+                  <p class="price"><strong>KES 12,000</strong></p>
+                  <p class="location">📍 Westlands, Nairobi</p>
+                  <div class="card-meta"><button class="btn-view-details" data-id="2">View Details</button></div>
+               </div>
+            </article>
+            <article class="listing-card" data-id="3" data-type="one">
+               <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Modern 1 bedroom flat" class="listing-thumb" data-id="3">
+               <div class="card-content">
+                  <h3>Modern 1 bedroom flat</h3>
+                  <p class="muted">1 bedroom</p>
+                  <p class="price"><strong>KES 25,000</strong></p>
+                  <p class="location">📍 Maweni, Mtwapa</p>
+                  <div class="card-meta"><button class="btn-view-details" data-id="3">View Details</button></div>
+               </div>
+            </article>
+            <article class="listing-card" data-id="4" data-type="bedsitter">
+               <img src="images/dillon-kydd-2keCPb73aQY-unsplash.jpg" alt="Cozy bedsitter near CBD" class="listing-thumb" data-id="4">
+               <div class="card-content">
+                  <h3>Cozy bedsitter near CBD</h3>
+                  <p class="muted">Bedsitter</p>
+                  <p class="price"><strong>KES 8,000</strong></p>
+                  <p class="location">📍 Mtwapa CBD</p>
+                  <div class="card-meta"><button class="btn-view-details" data-id="4">View Details</button></div>
+               </div>
+            </article>
+
+            <!-- Container for JS-generated listings (appended after static listings) -->
+            <div id="js-listings" class="listings-js" aria-live="polite"></div>
+
+            <!-- Template for JS-generated listing cards -->
+            <template id="listing-template">
+              <article class="listing-card" data-generated="true">
+                <img class="listing-thumb" src="" alt="">
+                <div class="card-content">
+                  <h3></h3>
+                  <p class="muted"></p>
+                  <p class="price"><strong></strong></p>
+                  <p class="location"></p>
+                  <div class="card-meta">
+                    <button class="btn-view-details">View Details</button>
+                  </div>
+                </div>
+              </article>
+            </template>
+         </div>
+      </section>
+
+      <!-- Modal for Listing Details -->
+      <div id="detailsModal" class="modal">
+         <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+               <div class="details-left">
+                  <div id="modalMedia"></div>
+                  <div id="modalGallery" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+               </div>
+               <div class="details-right">
+                  <h2 id="modalTitle">Listing Title</h2>
+                  <p class="modal-type" id="modalType">Type</p>
+                  <p class="modal-price" id="modalPrice"><strong>KES 0</strong></p>
+                  <p class="modal-location" id="modalLocation">📍 Location</p>
+                  <hr>
+                  <h3>Description</h3>
+                  <p id="modalDescription">No description available</p>
+                  <hr>
+                  <h3>Location on Map</h3>
+                  <div id="mapContainer" class="map-container">
+                     <div id="map" style="width:100%;height:100%;"></div>
+                     <div style="margin-top:8px;"><button id="locateBtn" class="btn" style="width:100%;">Show my location</button></div>
+                  </div>
+                  <hr>
+                  <button id="contactBtn" class="btn" style="width: 100%; margin-top: 20px;">Contact Landlord</button>
+                  <div id="contactActions" style="display:none; margin-top:12px;"></div>
+               </div> 
+            </div>
+         </div>
+      </div>
+      </section>
+   </main>
+   <footer>
+      <div class="footer-content">
+         <div class="footer-section">
+            <h3>Easy House Hunting</h3>
+            <p>Your trusted partner in finding the perfect room.</p>
+         </div>
+         <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+               <li><a href="rooms.html">Browse Listings</a></li>
+               <li><a href="#">About Us</a></li>
+               <li><a href="#">Contact</a></li>
+            </ul>
+         </div>
+         <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: info@easyhunting.com</p>
+            <p>Phone: 0769127791</p>
+         </div>
+      </div>
+      <div class="footer-bottom">
+         <p>&copy; 2026 JAY CREATIONS . All rights reserved.</p>
+      </div>
+   </footer>
+
+   <!-- Lightbox for fullscreen media -->
+   <div id="lightbox" class="lightbox" aria-hidden="true">
+      <div class="lightbox-overlay"></div>
+      <div class="lightbox-content" role="dialog" aria-modal="true">
+         <button class="lightbox-close" aria-label="Close">✕</button>
+         <div class="lightbox-media"></div>
+         <div class="lightbox-nav">
+            <button class="lightbox-prev" aria-label="Previous">‹</button>
+            <button class="lightbox-next" aria-label="Next">›</button>
+         </div>
+      </div>
+   </div>
+
+   <!-- Leaflet JS for interactive maps -->
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+   <script src="script.js"></script>
+</body>
+
+</html>
